@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-// Hier eure echte WhatsApp-Nummer im internationalen Format ohne '+' eintragen (z. B. 41791234567)
 const WHATSAPP_NUMMER = '41764886125';
 const WHATSAPP_TEXT = encodeURIComponent(
   'Grüezi Herr Qukani, ich interessiere mich für eine unverbindliche Offerte für Strassen-/Parkplatzmarkierungen.'
@@ -400,7 +399,7 @@ export default function App() {
                     Projekt geplant?
                   </h2>
                   <p className="text-white/70 max-w-md">
-                    Kontaktieren Sie uns direkt per WhatsApp oder E-Mail für eine unverbindliche Besichtigung und Offerte vor Ort.
+                    Kontaktieren Sie uns direkt per WhatsApp, Telefon oder E-Mail für eine unverbindliche Besichtigung und Offerte vor Ort.
                   </p>
                 </div>
               </div>
@@ -415,10 +414,10 @@ export default function App() {
                   WhatsApp schreiben
                 </a>
                 <a
-                  href="mailto:info@sm-qukani.ch"
+                  href="mailto:Qukani@hispeed.ch"
                   className="px-6 py-3.5 rounded-full text-sm font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all"
                 >
-                  info@sm-qukani.ch
+                  Qukani@hispeed.ch
                 </a>
                 <a
                   href="https://instagram.com/strassenmarkierungen_qukani"
@@ -427,6 +426,16 @@ export default function App() {
                   className="px-6 py-3.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/15 transition-all"
                 >
                   Instagram @strassenmarkierungen_qukani
+                </a>
+              </div>
+
+              <div className="text-base text-white/85 pt-1">
+                Telefon :{' '}
+                <a
+                  href="tel:+41764886125"
+                  className="font-semibold text-white hover:text-amber-400 transition-colors"
+                >
+                  076 488 61 25
                 </a>
               </div>
             </div>
