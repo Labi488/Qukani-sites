@@ -164,7 +164,7 @@ export default function App() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Kachel 1 (Breit - Industrie & Tiefgaragen mit Bild1) */}
+          {/* Kachel 1 */}
           <div className="md:col-span-2 rounded-3xl bg-[#F5F5F7] p-8 sm:p-10 flex flex-col justify-between overflow-hidden group">
             <div className="max-w-md mb-8">
               <h3 className="text-2xl font-semibold tracking-tight mb-3">Industrie, Hallen & Tiefgaragen</h3>
@@ -219,7 +219,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kachel 4 (Breit) */}
+          {/* Kachel 4 */}
           <div className="md:col-span-2 rounded-3xl bg-[#1D1D1F] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
             <div className="max-w-md">
               <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">28+ Jahre Erfahrung</span>
@@ -240,7 +240,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Galerie-Reiter (Alle 9 echten Projekte mit Filter & Lightbox) */}
+      {/* Galerie-Reiter */}
       <section id="galerie" className="bg-[#F5F5F7] py-24 md:py-32">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -251,7 +251,7 @@ export default function App() {
               </h2>
             </div>
 
-            {/* Apple-Style Filter-Tabs */}
+            {/* Filter-Tabs */}
             <div className="flex flex-wrap gap-2">
               {KATEGORIEN.map((kat) => (
                 <button
@@ -322,4 +322,100 @@ export default function App() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-
+          <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-12">
+            <blockquote className="text-xl sm:text-2xl font-medium tracking-tight leading-snug mb-6">
+              „Eine saubere Markierung ist die Visitenkarte jedes Objekts und sorgt für Sicherheit ab der ersten Sekunde.“
+            </blockquote>
+            <div className="flex items-center gap-3">
+              <img
+                src="/LogoSMQ.jpeg"
+                alt="Hasan Qukani"
+                className="w-11 h-11 rounded-full object-cover border border-black/10"
+              />
+              <div>
+                <div className="font-semibold text-sm">Hasan Qukani</div>
+                <div className="text-xs text-[#6E6E73]">Geschäftsführer • Emmen LU</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Kontakt & Footer */}
+      <footer id="kontakt" className="bg-[#1D1D1F] text-white py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-16 border-b border-white/10">
+            <div className="flex items-start gap-4">
+              <img
+                src="/LogoSMQ.jpeg"
+                alt="SM Qukani Logo"
+                className="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0"
+              />
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">
+                  Projekt geplant?
+                </h2>
+                <p className="text-white/70">
+                  Kontaktieren Sie uns für eine unverbindliche Besichtigung und Offerte vor Ort.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="mailto:info@sm-qukani.ch"
+                className="px-6 py-3.5 rounded-full text-sm font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all"
+              >
+                info@sm-qukani.ch
+              </a>
+              <a
+                href="https://instagram.com/strassenmarkierungen_qukani"
+                target="_blank"
+                rel="noreferrer"
+                className="px-6 py-3.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/15 transition-all"
+              >
+                Instagram @strassenmarkierungen_qukani
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
+            <div>© {new Date().getFullYear()} Strassenmarkierung Qukani • Emmen, Luzern</div>
+            <div>Präzision auf jedem Meter.</div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Lightbox für vergrösserte Galerie-Ansicht */}
+      {lightboxBild && (
+        <div
+          onClick={() => setLightboxBild(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl w-full bg-[#1D1D1F] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
+          >
+            <img
+              src={lightboxBild.bild}
+              alt={lightboxBild.titel}
+              className="w-full max-h-[75vh] object-contain bg-black"
+            />
+            <div className="p-6 flex items-center justify-between text-white">
+              <div>
+                <span className="text-xs text-amber-400 font-medium">{lightboxBild.kategorie}</span>
+                <h3 className="text-lg font-semibold">{lightboxBild.titel}</h3>
+                <p className="text-xs text-white/60">{lightboxBild.ort}</p>
+              </div>
+              <button
+                onClick={() => setLightboxBild(null)}
+                className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium"
+              >
+                Schliessen
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
