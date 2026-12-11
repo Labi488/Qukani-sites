@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Hier eure echte WhatsApp-Nummer im internationalen Format ohne '+' eintragen (z. B. 41791234567)
-const WHATSAPP_NUMMER = '41764886125';
+const WHATSAPP_NUMMER = '41790000000';
 const WHATSAPP_TEXT = encodeURIComponent(
   'Grüezi Herr Qukani, ich interessiere mich für eine unverbindliche Offerte für Strassen-/Parkplatzmarkierungen.'
 );
@@ -15,6 +15,14 @@ const OEFFNUNGSZEITEN = [
   { tag: 'Freitag', zeit: '07:30 – 18:00 Uhr' },
   { tag: 'Samstag', zeit: '07:30 – 12:00 Uhr' },
   { tag: 'Sonntag', zeit: 'Geschlossen' },
+];
+
+// Hier kannst du beliebig viele weitere Fotos (z. B. 20 Stück) für den Reiter "Allgemein" eintragen,
+// sobald du sie in den Ordner public/ hochgeladen hast:
+const ALLGEMEINE_FOTOS = [
+  // Beispiel: Einfach die '//' vorne entfernen und Dateinamen anpassen:
+  // { id: 101, kategorie: 'Allgemein', titel: 'Einsatz vor Ort', ort: 'Zentralschweiz', bild: '/Bild10.jpeg' },
+  // { id: 102, kategorie: 'Allgemein', titel: 'Markierungsarbeiten', ort: 'Zentralschweiz', bild: '/Bild11.jpeg' },
 ];
 
 const GALERIE_BILDER = [
@@ -81,6 +89,7 @@ const GALERIE_BILDER = [
     ort: 'Quartier- & Verkehrsberuhigung',
     bild: '/Bild9.jpeg',
   },
+  ...ALLGEMEINE_FOTOS,
 ];
 
 const KATEGORIEN = [
@@ -89,6 +98,7 @@ const KATEGORIEN = [
   'Tiefgaragen',
   'Industrie',
   'Spezial & Schulwege',
+  'Allgemein',
 ];
 
 export default function App() {
@@ -103,13 +113,13 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-[#1D1D1F] font-sans antialiased selection:bg-amber-400 selection:text-black">
       {/* Glas-Navigation (Apple Style) */}
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 border-b border-black/[0.06]">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 font-semibold tracking-tight text-lg">
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 border-b border-black/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+          <a href="#" className="flex items-center gap-3.5 font-semibold tracking-tight text-lg sm:text-xl">
             <img
               src="/LogoSMQ.jpeg"
               alt="Strassenmarkierung Qukani Logo"
-              className="h-9 w-9 rounded-lg object-cover shadow-sm border border-black/10"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
             <span>SM QUKANI</span>
           </a>
@@ -125,7 +135,7 @@ export default function App() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noreferrer"
-            className="text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-[#1D1D1F] text-white hover:bg-black/85 transition-all"
+            className="text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white hover:bg-black/85 transition-all"
           >
             WhatsApp Offerte
           </a>
@@ -202,7 +212,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kachel 2 */}
+          {/* Kachel 2 (ohne Pfeil) */}
           <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-10 flex flex-col justify-between group">
             <div>
               <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white mb-6 shadow-sm">
@@ -215,13 +225,12 @@ export default function App() {
                 Leitlinien, Tempo-30-Zonen, Radstreifen, Kundenparkplätze und Piktogramme mit hochabriebfesten 2-Komponenten-Materialien.
               </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-black/[0.06] flex items-center justify-between text-sm font-medium">
+            <div className="mt-8 pt-6 border-t border-black/[0.06] text-sm font-medium text-[#1D1D1F]/80">
               <span>VSS-Normkonform</span>
-              <span className="text-orange-600">→</span>
             </div>
           </div>
 
-          {/* Kachel 3 */}
+          {/* Kachel 3 (ohne Pfeil) */}
           <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-2xl bg-[#1D1D1F] flex items-center justify-center text-amber-400 mb-6">
@@ -234,9 +243,8 @@ export default function App() {
                 Farbenfrohe Hüpfspiele, Schulweg-Warnungen und Begegnungszonen für maximale Sichtbarkeit und Sicherheit von Kindern.
               </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-black/[0.06] flex items-center justify-between text-sm font-medium">
+            <div className="mt-8 pt-6 border-t border-black/[0.06] text-sm font-medium text-[#1D1D1F]/80">
               <span>Individuelle Farben</span>
-              <span className="text-orange-600">→</span>
             </div>
           </div>
 
@@ -274,7 +282,7 @@ export default function App() {
               </h2>
             </div>
 
-            {/* Filter-Tabs */}
+            {/* Filter-Tabs inkl. Allgemein */}
             <div className="flex flex-wrap gap-2">
               {KATEGORIEN.map((kat) => (
                 <button
@@ -293,28 +301,37 @@ export default function App() {
           </div>
 
           {/* Foto-Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {gefilterteBilder.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => setLightboxBild(item)}
-                className="group cursor-pointer rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-neutral-200">
-                  <img
-                    src={item.bild}
-                    alt={item.titel}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+          {gefilterteBilder.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {gefilterteBilder.map((item) => (
+                <div
+                  key={item.id}
+                  onClick={() => setLightboxBild(item)}
+                  className="group cursor-pointer rounded-3xl bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-neutral-200">
+                    <img
+                      src={item.bild}
+                      alt={item.titel}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <span className="text-xs font-medium text-orange-600">{item.kategorie}</span>
+                    <h3 className="text-lg font-semibold tracking-tight mt-1">{item.titel}</h3>
+                    <p className="text-sm text-[#6E6E73] mt-0.5">{item.ort}</p>
+                  </div>
                 </div>
-                <div className="p-6">
-                  <span className="text-xs font-medium text-orange-600">{item.kategorie}</span>
-                  <h3 className="text-lg font-semibold tracking-tight mt-1">{item.titel}</h3>
-                  <p className="text-sm text-[#6E6E73] mt-0.5">{item.ort}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-3xl bg-white p-12 text-center border border-black/[0.06]">
+              <p className="text-lg font-semibold mb-1">Weitere Projektfotos folgen in Kürze</p>
+              <p className="text-sm text-[#6E6E73]">
+                In dieser Kategorie werden bald weitere Eindrücke unserer Einsätze veröffentlicht.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -374,7 +391,7 @@ export default function App() {
                 <img
                   src="/LogoSMQ.jpeg"
                   alt="SM Qukani Logo"
-                  className="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0"
+                  className="h-16 w-auto object-contain shrink-0"
                 />
                 <div>
                   <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">
