@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // Hier eure echte WhatsApp-Nummer im internationalen Format ohne '+' eintragen (z. B. 41791234567)
-const WHATSAPP_NUMMER = '41790000000';
+const WHATSAPP_NUMMER = '41764886125';
 const WHATSAPP_TEXT = encodeURIComponent(
   'Grüezi Herr Qukani, ich interessiere mich für eine unverbindliche Offerte für Strassen-/Parkplatzmarkierungen.'
 );
@@ -115,16 +115,16 @@ export default function App() {
       {/* Glas-Navigation (Apple Style) */}
       <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 border-b border-black/[0.06]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3.5 font-semibold tracking-tight text-lg sm:text-xl">
+          <a href="#" className="flex items-center gap-3.5 font-semibold tracking-tight text-base sm:text-xl">
             <img
               src="/LogoSMQ.jpeg"
-              alt="Strassenmarkierung Qukani Logo"
+              alt="Strassenmarkierungen Qukani Logo"
               className="h-14 sm:h-16 w-auto object-contain"
             />
-            <span>SM QUKANI</span>
+            <span>Strassenmarkierungen Qukani</span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#1D1D1F]/80">
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#1D1D1F]/80">
             <a href="#leistungen" className="hover:text-black transition-colors">Leistungen</a>
             <a href="#galerie" className="hover:text-black transition-colors">Galerie</a>
             <a href="#ueber-uns" className="hover:text-black transition-colors">Über uns</a>
@@ -135,7 +135,7 @@ export default function App() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noreferrer"
-            className="text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white hover:bg-black/85 transition-all"
+            className="text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white hover:bg-black/85 transition-all shrink-0"
           >
             WhatsApp Offerte
           </a>
@@ -147,7 +147,7 @@ export default function App() {
         <div className="absolute inset-0">
           <img
             src="/Bild6.jpeg"
-            alt="Strassenmarkierung Qukani im Einsatz"
+            alt="Strassenmarkierungen Qukani im Einsatz"
             className="w-full h-full object-cover opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
@@ -178,7 +178,7 @@ export default function App() {
                 href="#galerie"
                 className="px-7 py-3.5 rounded-full font-medium text-sm bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/15 transition-all"
               >
-                Unsere Arbeiten ({GALERIE_BILDER.length})
+                Unsere Arbeiten
               </a>
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kachel 2 (ohne Pfeil) */}
+          {/* Kachel 2 */}
           <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-10 flex flex-col justify-between group">
             <div>
               <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white mb-6 shadow-sm">
@@ -230,7 +230,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Kachel 3 (ohne Pfeil) */}
+          {/* Kachel 3 */}
           <div className="rounded-3xl bg-[#F5F5F7] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-2xl bg-[#1D1D1F] flex items-center justify-center text-amber-400 mb-6">
@@ -339,12 +339,14 @@ export default function App() {
       <section id="ueber-uns" className="max-w-6xl mx-auto px-6 py-24 md:py-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-orange-600 mb-2">Über SM Qukani</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-orange-600 mb-2">
+              Über Strassenmarkierungen Qukani
+            </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">
               Familienbetrieb aus Emmen mit Leidenschaft für Präzision.
             </h2>
             <p className="text-[#6E6E73] text-lg leading-relaxed mb-6">
-              Seit der Gründung 2016 verbindet Strassenmarkierung Qukani über 28 Jahre Branchenerfahrung mit moderner Maschinentechnik. Ob einzelne Parkfelder, Pausenplätze oder grosse Industrieareale – wir arbeiten zuverlässig, sauber und termingerecht.
+              Seit der Gründung 2016 verbindet Strassenmarkierungen Qukani über 28 Jahre Branchenerfahrung mit moderner Maschinentechnik. Ob einzelne Parkfelder, Pausenplätze oder grosse Industrieareale – wir arbeiten zuverlässig, sauber und termingerecht.
             </p>
             <div className="grid grid-cols-3 gap-6 pt-6 border-t border-black/[0.08]">
               <div>
@@ -390,7 +392,7 @@ export default function App() {
               <div className="flex items-start gap-4">
                 <img
                   src="/LogoSMQ.jpeg"
-                  alt="SM Qukani Logo"
+                  alt="Strassenmarkierungen Qukani Logo"
                   className="h-16 w-auto object-contain shrink-0"
                 />
                 <div>
@@ -453,7 +455,7 @@ export default function App() {
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
-            <div>© {new Date().getFullYear()} Strassenmarkierung Qukani • Emmen, Luzern</div>
+            <div>© {new Date().getFullYear()} Strassenmarkierungen Qukani • Emmen, Luzern</div>
             <div>Präzision auf jedem Meter.</div>
           </div>
         </div>
