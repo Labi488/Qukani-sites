@@ -1,5 +1,22 @@
 import React, { useState } from 'react';
 
+// Hier eure echte WhatsApp-Nummer im internationalen Format ohne '+' eintragen (z. B. 41791234567)
+const WHATSAPP_NUMMER = '41764886125';
+const WHATSAPP_TEXT = encodeURIComponent(
+  'Grüezi Herr Qukani, ich interessiere mich für eine unverbindliche Offerte für Strassen-/Parkplatzmarkierungen.'
+);
+const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMMER}?text=${WHATSAPP_TEXT}`;
+
+const OEFFNUNGSZEITEN = [
+  { tag: 'Montag', zeit: '07:30 – 18:00 Uhr' },
+  { tag: 'Dienstag', zeit: '07:30 – 18:00 Uhr' },
+  { tag: 'Mittwoch', zeit: '07:30 – 18:00 Uhr' },
+  { tag: 'Donnerstag', zeit: '07:30 – 18:00 Uhr' },
+  { tag: 'Freitag', zeit: '07:30 – 18:00 Uhr' },
+  { tag: 'Samstag', zeit: '07:30 – 12:00 Uhr' },
+  { tag: 'Sonntag', zeit: 'Geschlossen' },
+];
+
 const GALERIE_BILDER = [
   {
     id: 1,
@@ -101,14 +118,16 @@ export default function App() {
             <a href="#leistungen" className="hover:text-black transition-colors">Leistungen</a>
             <a href="#galerie" className="hover:text-black transition-colors">Galerie</a>
             <a href="#ueber-uns" className="hover:text-black transition-colors">Über uns</a>
-            <a href="#kontakt" className="hover:text-black transition-colors">Kontakt</a>
+            <a href="#kontakt" className="hover:text-black transition-colors">Kontakt & Zeiten</a>
           </nav>
 
           <a
-            href="#kontakt"
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
             className="text-xs sm:text-sm font-medium px-4 py-2 rounded-full bg-[#1D1D1F] text-white hover:bg-black/85 transition-all"
           >
-            Offerte anfragen
+            WhatsApp Offerte
           </a>
         </div>
       </header>
@@ -138,10 +157,12 @@ export default function App() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="#kontakt"
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
                 className="px-7 py-3.5 rounded-full font-medium text-sm bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all shadow-lg shadow-orange-500/20"
               >
-                Offerte anfragen
+                Per WhatsApp anfragen
               </a>
               <a
                 href="#galerie"
@@ -231,7 +252,9 @@ export default function App() {
               </p>
             </div>
             <a
-              href="#kontakt"
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noreferrer"
               className="shrink-0 px-6 py-3 rounded-full text-sm font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all"
             >
               Beratung vereinbaren
@@ -341,40 +364,74 @@ export default function App() {
         </div>
       </section>
 
-      {/* Kontakt & Footer */}
+      {/* Kontakt, WhatsApp & Öffnungszeiten */}
       <footer id="kontakt" className="bg-[#1D1D1F] text-white py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-16 border-b border-white/10">
-            <div className="flex items-start gap-4">
-              <img
-                src="/LogoSMQ.jpeg"
-                alt="SM Qukani Logo"
-                className="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0"
-              />
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">
-                  Projekt geplant?
-                </h2>
-                <p className="text-white/70">
-                  Kontaktieren Sie uns für eine unverbindliche Besichtigung und Offerte vor Ort.
-                </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10 items-start">
+            {/* Linke Seite: Kontakt & Direkt-Buttons */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="flex items-start gap-4">
+                <img
+                  src="/LogoSMQ.jpeg"
+                  alt="SM Qukani Logo"
+                  className="w-14 h-14 rounded-2xl object-cover border border-white/15 shrink-0"
+                />
+                <div>
+                  <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">
+                    Projekt geplant?
+                  </h2>
+                  <p className="text-white/70 max-w-md">
+                    Kontaktieren Sie uns direkt per WhatsApp oder E-Mail für eine unverbindliche Besichtigung und Offerte vor Ort.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium bg-[#25D366] text-black hover:brightness-105 transition-all"
+                >
+                  WhatsApp schreiben
+                </a>
+                <a
+                  href="mailto:info@sm-qukani.ch"
+                  className="px-6 py-3.5 rounded-full text-sm font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all"
+                >
+                  info@sm-qukani.ch
+                </a>
+                <a
+                  href="https://instagram.com/strassenmarkierungen_qukani"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-6 py-3.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/15 transition-all"
+                >
+                  Instagram @strassenmarkierungen_qukani
+                </a>
               </div>
             </div>
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="mailto:info@sm-qukani.ch"
-                className="px-6 py-3.5 rounded-full text-sm font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-black hover:brightness-105 transition-all"
-              >
-                info@sm-qukani.ch
-              </a>
-              <a
-                href="https://instagram.com/strassenmarkierungen_qukani"
-                target="_blank"
-                rel="noreferrer"
-                className="px-6 py-3.5 rounded-full text-sm font-medium bg-white/10 hover:bg-white/15 transition-all"
-              >
-                Instagram @strassenmarkierungen_qukani
-              </a>
+
+            {/* Rechte Seite: Öffnungszeiten-Karte */}
+            <div className="lg:col-span-5 rounded-3xl bg-white/[0.05] border border-white/10 p-6 sm:p-8">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold tracking-tight">Arbeitszeiten</h3>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-400">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  Emmen LU
+                </span>
+              </div>
+              <div className="space-y-2 text-sm">
+                {OEFFNUNGSZEITEN.map((eintrag) => (
+                  <div
+                    key={eintrag.tag}
+                    className="flex items-center justify-between py-2 border-b border-white/[0.07] last:border-none"
+                  >
+                    <span className="text-white/70">{eintrag.tag}</span>
+                    <span className="font-medium text-white">{eintrag.zeit}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
