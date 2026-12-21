@@ -1,125 +1,103 @@
-/* Sanftes Scrollen, wenn man auf Links klickt */
 html {
   scroll-behavior: smooth;
+  background-color: #061E27;
 }
 
-/* Die gelbe Markierungsfarbe beim Text-Markieren */
 ::selection {
-  background-color: #facc15;
-  color: black;
+  background-color: #E2552A;
+  color: #ffffff;
 }
 
-/* Stellt sicher, dass die Seite immer die volle Höhe nutzt */
 #root {
   min-height: 100vh;
 }
 
-/* Animation für den "Hüpfen"-Effekt (falls genutzt) */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(-25%) translateX(-50%);
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-  }
-  50% {
-    transform: translateY(0) translateX(-50%);
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
-}
-
-.animate-bounce {
-  animation: bounce 1s infinite;
-}
-
-/* Weiche Übergänge für Buttons und Links */
-a, button {
-  transition: all 0.3s ease;
-}
-
-/* Animation für das Handy-Menü */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-[data-testid="mobile-menu"] {
-  animation: slideDown 0.2s ease-out;
-}
-
-/* --- Hero-Animationen: CMC 60C-ST Markierungsmaschine --- */
-@keyframes driveMachine {
+/* --- Cinematische Hero-Sequenz (3D CMC 60C-ST) --- */
+@keyframes machineStageDrive {
   0% {
-    transform: translateX(-115%);
+    transform: translateX(-135%);
+  }
+  78% {
+    transform: translateX(1.5%);
   }
   100% {
     transform: translateX(0%);
   }
 }
 
-@keyframes drawYellowLine {
+@keyframes asphaltLinePaint {
   0% {
-    transform: scaleX(0);
+    clip-path: inset(0 100% 0 0);
   }
   100% {
-    transform: scaleX(1);
+    clip-path: inset(0 0% 0 0);
   }
 }
 
-@keyframes revealHeroTitle {
+@keyframes sloganStampReveal {
   0%, 35% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(22px) scale(0.97);
+    filter: blur(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
-@keyframes spinWheel {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(900deg);
-  }
-}
-
-@keyframes beaconPulse {
+@keyframes beaconFlash {
   0%, 100% {
-    opacity: 1;
-    filter: drop-shadow(0 0 8px rgba(255, 180, 0, 0.95));
+    opacity: 0.95;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    filter: drop-shadow(0 0 2px rgba(255, 180, 0, 0.2));
+    opacity: 0.25;
+    transform: scale(0.85);
   }
 }
 
-.animate-machine-drive {
-  animation: driveMachine 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-machine-enter {
+  animation: machineStageDrive 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-yellow-line {
-  transform-origin: left center;
-  animation: drawYellowLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-line-paint {
+  animation: asphaltLinePaint 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-hero-title {
-  animation: revealHeroTitle 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-slogan-reveal {
+  animation: sloganStampReveal 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-wheel-roll {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spinWheel 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-beacon-ambient {
+  animation: beaconFlash 1.2s ease-in-out infinite;
 }
 
-.animate-beacon {
-  animation: beaconPulse 1.1s ease-in-out infinite;
+/* Apple-Style Glas- & Karten-Effekte */
+.apple-glass {
+  background: rgba(9, 43, 56, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.apple-card-dark {
+  background: linear-gradient(145deg, rgba(14, 58, 75, 0.78) 0%, rgba(6, 30, 39, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* 3D Model-Viewer Styling */
+model-viewer.cmc-viewer {
+  width: 100%;
+  height: 360px;
+  background-color: transparent;
+  --poster-color: transparent;
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  model-viewer.cmc-viewer {
+    height: 430px;
+  }
 }
