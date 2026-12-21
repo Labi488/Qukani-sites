@@ -283,7 +283,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO-BÜHNE NACH SKIZZE: MASCHINE GRÖSSER BEI X, LINIE + TEXT DARAUF, REST VERSCHIEBT SICH DARUNTER */}
+      {/* HERO-BÜHNE: MASCHINE FÄHRT VON LINKS NACH RECHTS ÜBER DAS GELBE BAND, KREIERT DEN TEXT UND PARKIERT RECHTS */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#061E27]">
         {/* Hintergrundbild mit Parallax */}
         <div
@@ -305,7 +305,7 @@ export default function App() {
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-12 md:py-16">
           {/* Obere Leiste: Badge + Replay */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-[#5AA9CF]/30 text-[#5AA9CF] backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#E2552A] animate-pulse" />
               28+ Jahre Erfahrung • Ganze Schweiz
@@ -320,66 +320,55 @@ export default function App() {
             </button>
           </div>
 
-          {/* HAUPT-CHOREOGRAFIE (key={introKey} für sauberes Wiederholen) */}
+          {/* BÜHNEN-SEQUENZ (key={introKey}) */}
           <div key={introKey} className="flex flex-col">
-            {/* OBERE BÜHNE: Links die gezogene gelbe Markierungsbahn + Text darauf, rechts bei X die grosse 3D-Maschine */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
-              {/* LINKE SEITE (7 Spalten): Gelber Markierungsstreifen + Slogan darauf */}
-              <div className="lg:col-span-7 flex flex-col justify-center">
-                <div className="hero-slogan-reveal mb-3">
-                  <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#5AA9CF]">
-                    Strassen • Tiefgaragen • Industrie • Schulwege
-                  </p>
-                </div>
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#5AA9CF] mb-4">
+              Strassen • Tiefgaragen • Industrie • Schulwege
+            </p>
 
-                {/* Gelbe Fahrbahn-Markierung, auf der der Haupttext erscheint */}
-                <div className="relative w-full rounded-2xl overflow-hidden py-6 sm:py-8 px-6 sm:px-8 hero-line-paint bg-gradient-to-r from-[#EAB308] via-[#FACC15] to-[#FDE047] shadow-[0_12px_45px_rgba(250,204,21,0.38)] border-y-2 border-white/50">
-                  {/* Feine Asphalt-/Kaltplastik-Textur auf der gelben Linie */}
-                  <div
-                    className="absolute inset-0 opacity-15 pointer-events-none"
-                    style={{
-                      backgroundImage: 'radial-gradient(#061E27 1px, transparent 1px)',
-                      backgroundSize: '10px 10px',
-                    }}
-                  />
-
-                  <h1 className="relative z-10 hero-slogan-reveal text-3xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.05] text-[#061E27]">
-                    Präzision auf jedem Meter.
-                  </h1>
-                </div>
+            {/* MARKIERUNGS-BAHN: Gelbe Fläche wird von links nach rechts gezogen + Text erscheint darauf + Maschine fährt drüber & parkiert rechts */}
+            <div className="relative w-full min-h-[260px] lg:min-h-[340px] flex items-center">
+              {/* Die gelbe Markierungsfläche mit dem Slogan darauf (wird von links nach rechts aufgedeckt) */}
+              <div className="w-full lg:w-[68%] rounded-2xl overflow-hidden py-8 sm:py-11 px-6 sm:px-10 hero-band-reveal bg-gradient-to-r from-[#EAB308] via-[#FACC15] to-[#FDE047] shadow-[0_14px_50px_rgba(250,204,21,0.42)] border-y-2 border-white/60">
+                <div
+                  className="absolute inset-0 opacity-15 pointer-events-none"
+                  style={{
+                    backgroundImage: 'radial-gradient(#061E27 1px, transparent 1px)',
+                    backgroundSize: '10px 10px',
+                  }}
+                />
+                <h1 className="relative z-10 text-3xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06] text-[#061E27]">
+                  Präzision auf jedem Meter.
+                </h1>
               </div>
 
-              {/* RECHTE SEITE (5 Spalten, Position X): Grosse 3D CMC 60C-ST fährt ein & parkiert hier */}
-              <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
+              {/* Die grosse 3D-Maschine fährt auf der gelben Bahn von links nach rechts und parkiert rechts daneben */}
+              <div className="mt-6 lg:mt-0 lg:absolute lg:top-1/2 z-20 hero-machine-sweep flex flex-col items-center">
                 <div className="pointer-events-none absolute top-6 w-36 h-36 rounded-full bg-[#FF9F1C]/25 blur-3xl hero-beacon-ambient" />
 
-                <div className="w-full hero-machine-enter">
-                  <model-viewer
-                    src="/cmc60.glb"
-                    alt="CMC 60C-ST Kaltplastik-Markierungsmaschine in 3D"
-                    camera-controls
-                    disable-zoom
-                    shadow-intensity="1.5"
-                    shadow-softness="0.8"
-                    exposure="1.15"
-                    environment-image="neutral"
-                    camera-orbit="-32deg 76deg 82%"
-                    field-of-view="24deg"
-                    interaction-prompt="none"
-                    className="cmc-viewer"
-                  />
-                </div>
+                <model-viewer
+                  src="/cmc60.glb"
+                  alt="CMC 60C-ST Kaltplastik-Markierungsmaschine in 3D"
+                  camera-controls
+                  disable-zoom
+                  shadow-intensity="1.5"
+                  shadow-softness="0.8"
+                  exposure="1.15"
+                  environment-image="neutral"
+                  camera-orbit="-32deg 76deg 38%"
+                  field-of-view="11deg"
+                  interaction-prompt="none"
+                  className="cmc-viewer"
+                />
 
-                {/* Standlinie & 360°-Hinweis unter der Maschine */}
-                <div className="w-full h-[2px] bg-gradient-to-r from-[#FACC15] via-[#5AA9CF]/50 to-transparent -mt-4" />
-                <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-medium text-[#5AA9CF] bg-white/5 px-3.5 py-1 rounded-full border border-white/10">
+                <div className="-mt-4 inline-flex items-center gap-2 text-[11px] font-medium text-[#5AA9CF] bg-[#061E27]/85 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/15">
                   <span>↻ 3D-Modell CMC 60C-ST: Ziehen zum Drehen</span>
                 </div>
               </div>
             </div>
 
-            {/* UNTERER BEREICH: Beschreibung & Buttons verschieben sich sauber unter die Markierung */}
-            <div className="hero-subcontent-reveal mt-8 lg:mt-4 max-w-2xl">
+            {/* UNTERER BEREICH: Beschreibung & Buttons erscheinen sauber unter der gelben Bahn */}
+            <div className="hero-subcontent-reveal mt-8 lg:mt-10 max-w-2xl">
               <p className="text-base sm:text-xl text-white/85 font-light leading-relaxed mb-8">
                 Normgerechte Strassen-, Parkplatz- und Industriemarkierungen mit moderner Kaltplastik- und 2-Komponenten-Technik. Sauber, hochabriebfest und termingerecht.
               </p>
