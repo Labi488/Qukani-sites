@@ -162,7 +162,7 @@ function Reveal({ children, delay = 0, className = '' }) {
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
       className={`transition-all duration-1000 ${
-        visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.98]'
+        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       } ${className}`}
     >
       {children}
@@ -211,7 +211,8 @@ function Counter({ to, suffix = '' }) {
   );
 }
 
-function SpotlightCard({ children, className = '' }) {
+// Geometrisch-eckige Präzisionskarte mit feinen Ecken-Markierungen und Spotlight
+function PrecisionCard({ children, className = '' }) {
   const cardRef = useRef(null);
   const [pos, setPos] = useState({ x: -300, y: -300 });
 
@@ -226,8 +227,12 @@ function SpotlightCard({ children, className = '' }) {
       ref={cardRef}
       onMouseMove={handleMove}
       onMouseLeave={() => setPos({ x: -300, y: -300 })}
-      className={`relative overflow-hidden rounded-3xl border border-white/10 obsidian-card transition-transform duration-500 hover:-translate-y-1 ${className}`}
+      className={`relative overflow-hidden rounded-none border border-white/15 obsidian-card transition-all duration-300 hover:border-[#FACC15]/50 ${className}`}
     >
+      {/* Dezente technische Ecken-Akzente */}
+      <span className="pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-[#FACC15]/70 z-20" />
+      <span className="pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-[#F97316]/70 z-20" />
+
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
@@ -271,11 +276,11 @@ export default function App() {
         />
       </div>
 
-      {/* Schwebender Glas-Header in Tiefschwarz */}
-      <header className="sticky top-0 z-40 w-full obsidian-glass border-b border-white/10">
+      {/* Glas-Header mit eckigem Logo-Rahmen */}
+      <header className="sticky top-0 z-40 w-full obsidian-glass border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center gap-3.5 min-w-0">
-            <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+            <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-none bg-white p-1 flex items-center justify-center shrink-0 border border-white/20 overflow-hidden">
               <img
                 src="/LogoSMQ.jpeg"
                 alt="Strassenmarkierungen Qukani Logo"
@@ -287,7 +292,7 @@ export default function App() {
               <div className="font-bold tracking-tight text-sm sm:text-lg text-white truncate">
                 Strassenmarkierungen Qukani
               </div>
-              <div className="text-[11px] text-[#FACC15] font-medium hidden sm:block">
+              <div className="text-[11px] text-[#FACC15] font-medium uppercase tracking-wider hidden sm:block">
                 Emmen LU • Zentralschweiz
               </div>
             </div>
@@ -311,7 +316,7 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Button mit Funktion -> rundlich */}
+          {/* Klickbarer Action-Button -> rundlich */}
           <a
             href={WHATSAPP_LINK}
             target="_blank"
@@ -323,7 +328,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO-SEKTION IN SCHWARZ, WEISS, ORANGE & GELB */}
+      {/* HERO-SEKTION MIT GEOMETRISCHEM RASTER & KLAREN LINIEN */}
       <section className="relative min-h-[84vh] flex items-center overflow-hidden bg-[#0A0A0B]">
         {/* Hintergrundbild mit Parallax */}
         <div
@@ -339,20 +344,26 @@ export default function App() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-transparent to-[#0A0A0B]/60" />
         </div>
 
-        {/* Dezentes warmes Licht-Ambiente */}
-        <div className="pointer-events-none absolute -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-[#F97316]/12 blur-[140px]" />
-        <div className="pointer-events-none absolute bottom-0 left-10 w-[360px] h-[360px] rounded-full bg-[#FACC15]/10 blur-[130px]" />
+        {/* Dezentes geometrisches Vermessungs-Raster */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '80px 80px',
+          }}
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-20 md:py-28 hero-enter">
-          {/* Statischer Titel-Badge ohne Funktion -> ECKIG */}
+          {/* Eckiges Status-Label */}
           <div className="mb-8">
-            <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-none text-xs font-semibold uppercase tracking-wider bg-white/5 border border-[#FACC15]/40 text-[#FACC15]">
+            <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-none text-xs font-semibold uppercase tracking-widest bg-white/5 border border-[#FACC15]/50 text-[#FACC15]">
               <span className="w-2 h-2 bg-[#F97316]" />
               28+ Jahre Erfahrung • Ganze Schweiz
             </span>
           </div>
 
-          <div className="max-w-3xl">
+          <div className="max-w-3xl border-l-2 border-[#FACC15] pl-6 sm:pl-10">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#F97316] mb-4">
               Strassen • Tiefgaragen • Industrie • Schulwege
             </p>
@@ -365,26 +376,26 @@ export default function App() {
               </span>
             </h1>
 
-            {/* Klare gelb-orange Markierungslinie unter dem Titel */}
-            <div className="w-40 h-1.5 bg-gradient-to-r from-[#FACC15] to-[#F97316] mb-8" />
+            {/* Klare eckige Markierungslinie */}
+            <div className="w-48 h-1.5 bg-gradient-to-r from-[#FACC15] to-[#F97316] mb-8" />
 
             <p className="text-base sm:text-xl text-white/80 font-light leading-relaxed max-w-2xl mb-10">
               Normgerechte Strassen-, Parkplatz- und Industriemarkierungen mit moderner Kaltplastik- und 2-Komponenten-Technik. Sauber, hochabriebfest und termingerecht.
             </p>
 
-            {/* Buttons mit Funktion -> rundlich */}
+            {/* Klickbare Buttons mit Funktion -> rundlich */}
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="px-8 py-4 rounded-full font-semibold text-sm bg-[#F97316] hover:bg-[#ea580c] text-white shadow-xl shadow-[#F97316]/25 hover:scale-[1.02]"
+                className="px-8 py-4 rounded-full font-semibold text-sm bg-[#F97316] hover:bg-[#ea580c] text-white shadow-xl shadow-[#F97316]/25"
               >
                 Unverbindliche Offerte anfragen
               </a>
               <a
                 href="#maschinenpark"
-                className="px-8 py-4 rounded-full font-semibold text-sm bg-white/10 hover:bg-white/15 text-white border border-white/15 backdrop-blur-md"
+                className="px-8 py-4 rounded-full font-semibold text-sm bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-md"
               >
                 Maschinenpark in 3D
               </a>
@@ -393,8 +404,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* LEISTUNGSSPEKTRUM */}
-      <section id="leistungen" className="relative py-28 md:py-36 bg-[#111114] border-t border-white/10">
+      {/* LEISTUNGSSPEKTRUM (GEOMETRISCHES BENTO-RASTER) */}
+      <section id="leistungen" className="relative py-28 md:py-36 bg-[#111114] border-t border-white/15">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
             <div className="max-w-3xl mb-16">
@@ -410,9 +421,8 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Grosse Hauptkarte (7 Spalten) */}
             <Reveal className="lg:col-span-7">
-              <SpotlightCard className="h-full flex flex-col justify-between group">
+              <PrecisionCard className="h-full flex flex-col justify-between group">
                 <div className="p-8 sm:p-10">
-                  {/* Statischer Titel-Tag -> ECKIG */}
                   <span className="inline-block px-3 py-1 rounded-none text-xs font-semibold uppercase tracking-wider bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/40 mb-4">
                     Industrie & Tiefgaragen
                   </span>
@@ -424,7 +434,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="px-6 pb-6">
-                  <div className="h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10">
+                  <div className="h-64 sm:h-72 rounded-none overflow-hidden border border-white/15">
                     <img
                       src="/Bild1.jpeg"
                       alt="Industrie und Hallenmarkierung"
@@ -432,14 +442,13 @@ export default function App() {
                     />
                   </div>
                 </div>
-              </SpotlightCard>
+              </PrecisionCard>
             </Reveal>
 
             {/* Rechte Spalte (5 Spalten) */}
             <Reveal delay={120} className="lg:col-span-5">
-              <SpotlightCard className="h-full flex flex-col justify-between group">
+              <PrecisionCard className="h-full flex flex-col justify-between group">
                 <div className="p-8 sm:p-10">
-                  {/* Statischer Titel-Tag -> ECKIG */}
                   <span className="inline-block px-3 py-1 rounded-none text-xs font-semibold uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/40 mb-4">
                     Strasse & Verkehr
                   </span>
@@ -451,7 +460,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="px-6 pb-6">
-                  <div className="h-64 sm:h-72 rounded-2xl overflow-hidden border border-white/10">
+                  <div className="h-64 sm:h-72 rounded-none overflow-hidden border border-white/15">
                     <img
                       src="/Bild6.jpeg"
                       alt="Tempo-30-Zone und Strassenmarkierung"
@@ -459,14 +468,13 @@ export default function App() {
                     />
                   </div>
                 </div>
-              </SpotlightCard>
+              </PrecisionCard>
             </Reveal>
 
             {/* Untere Reihe: Links Schulwege (5 Spalten) */}
             <Reveal delay={180} className="lg:col-span-5">
-              <SpotlightCard className="h-full flex flex-col justify-between group">
+              <PrecisionCard className="h-full flex flex-col justify-between group">
                 <div className="p-8 sm:p-10">
-                  {/* Statischer Titel-Tag -> ECKIG */}
                   <span className="inline-block px-3 py-1 rounded-none text-xs font-semibold uppercase tracking-wider bg-white/10 text-white border border-white/25 mb-4">
                     Spezial & Schulwege
                   </span>
@@ -478,7 +486,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="px-6 pb-6">
-                  <div className="h-56 rounded-2xl overflow-hidden border border-white/10">
+                  <div className="h-56 rounded-none overflow-hidden border border-white/15">
                     <img
                       src="/Bild5.jpeg"
                       alt="Pausenplatz und Schulwegmarkierung"
@@ -486,14 +494,13 @@ export default function App() {
                     />
                   </div>
                 </div>
-              </SpotlightCard>
+              </PrecisionCard>
             </Reveal>
 
             {/* Untere Reihe: Rechts Demarkierung & Sanierung (7 Spalten) */}
             <Reveal delay={240} className="lg:col-span-7">
-              <SpotlightCard className="h-full p-8 sm:p-12 flex flex-col justify-between bg-gradient-to-br from-[#1C1C21] to-[#0A0A0B]">
+              <PrecisionCard className="h-full p-8 sm:p-12 flex flex-col justify-between bg-gradient-to-br from-[#1C1C21] to-[#0A0A0B]">
                 <div>
-                  {/* Statischer Titel-Tag -> ECKIG */}
                   <span className="inline-block px-3 py-1 rounded-none text-xs font-semibold uppercase tracking-wider bg-[#F97316] text-white mb-5">
                     Flexible Einsätze • 24/7
                   </span>
@@ -505,7 +512,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
                   <div className="text-sm text-[#FACC15] font-medium">
                     Kostenlose Besichtigung vor Ort in der ganzen Schweiz
                   </div>
@@ -519,14 +526,14 @@ export default function App() {
                     Termin vereinbaren →
                   </a>
                 </div>
-              </SpotlightCard>
+              </PrecisionCard>
             </Reveal>
           </div>
         </div>
       </section>
 
       {/* MASCHINENPARK IN 3D (NEBENEINANDER MIT ERKLÄRUNG) */}
-      <section id="maschinenpark" className="py-28 md:py-36 bg-[#0A0A0B] border-t border-white/10">
+      <section id="maschinenpark" className="py-28 md:py-36 bg-[#0A0A0B] border-t border-white/15">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
@@ -538,7 +545,7 @@ export default function App() {
                   Unser Maschinenpark in 3D.
                 </h2>
               </div>
-              <p className="text-sm sm:text-base text-white/70 max-w-md">
+              <p className="text-sm sm:text-base text-white/70 max-w-md border-l border-[#FACC15]/50 pl-4">
                 Modernste Markierungsmaschinen für jedes Einsatzgebiet – drehen Sie unsere Maschinen interaktiv in 360°.
               </p>
             </div>
@@ -548,22 +555,21 @@ export default function App() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
             {MASCHINEN_PARK.map((maschine, idx) => (
               <Reveal key={maschine.id} delay={idx * 120}>
-                <SpotlightCard className="h-full flex flex-col justify-between p-6 sm:p-8">
+                <PrecisionCard className="h-full flex flex-col justify-between p-6 sm:p-8">
                   <div>
-                    {/* Statischer Kategorie-Tag -> ECKIG */}
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className="inline-block px-3 py-1 rounded-none text-[11px] font-bold uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/40">
                         {maschine.kategorie}
                       </span>
                       {maschine.verfuegbar && (
-                        <span className="inline-block px-2.5 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-white/80">
+                        <span className="inline-block px-2.5 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-white/80 border border-white/15">
                           360° 3D
                         </span>
                       )}
                     </div>
 
-                    {/* 3D-Bühne der Maschine */}
-                    <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.04] to-black/60 border border-white/10 mb-6 overflow-hidden flex items-center justify-center">
+                    {/* Eckige 3D-Bühne der Maschine */}
+                    <div className="relative rounded-none bg-gradient-to-b from-white/[0.04] to-black/70 border border-white/15 mb-6 overflow-hidden flex items-center justify-center">
                       {maschine.verfuegbar ? (
                         <div className="w-full">
                           <model-viewer
@@ -584,14 +590,14 @@ export default function App() {
                             className="machine-3d"
                           />
                           <div className="pb-3 text-center">
-                            <span className="inline-block px-3 py-1 rounded-none text-[11px] font-medium text-white/65 bg-black/60 border border-white/10">
+                            <span className="inline-block px-3 py-1 rounded-none text-[11px] font-medium text-white/65 bg-black/75 border border-white/15">
                               ↻ Mit Maus oder Finger drehen
                             </span>
                           </div>
                         </div>
                       ) : (
                         <div className="h-[320px] sm:h-[360px] w-full flex flex-col items-center justify-center p-6 text-center">
-                          <div className="w-12 h-12 rounded-none border border-[#F97316]/40 bg-[#F97316]/10 flex items-center justify-center text-[#F97316] font-bold text-lg mb-4">
+                          <div className="w-12 h-12 rounded-none border border-[#F97316]/50 bg-[#F97316]/10 flex items-center justify-center text-[#F97316] font-bold text-lg mb-4">
                             3D
                           </div>
                           <p className="text-sm font-semibold text-white/85 mb-1">
@@ -607,7 +613,7 @@ export default function App() {
                     <h3 className="text-2xl font-bold tracking-tight text-white mb-1">
                       {maschine.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#F97316] mb-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#F97316] mb-3">
                       {maschine.untertitel}
                     </p>
                     <p className="text-sm text-white/75 leading-relaxed mb-6">
@@ -616,17 +622,17 @@ export default function App() {
                   </div>
 
                   {/* Technische Stichpunkte -> ECKIGE Tags */}
-                  <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                  <div className="pt-4 border-t border-white/15 flex flex-wrap gap-2">
                     {maschine.merkmale.map((punkt) => (
                       <span
                         key={punkt}
-                        className="px-2.5 py-1 rounded-none text-[11px] font-medium bg-white/5 text-white/80 border border-white/10"
+                        className="px-2.5 py-1 rounded-none text-[11px] font-medium bg-white/5 text-white/80 border border-white/15"
                       >
                         {punkt}
                       </span>
                     ))}
                   </div>
-                </SpotlightCard>
+                </PrecisionCard>
               </Reveal>
             ))}
           </div>
@@ -634,7 +640,7 @@ export default function App() {
       </section>
 
       {/* REFERENZEN / GALERIE */}
-      <section id="galerie" className="py-28 md:py-36 bg-[#111114] border-t border-white/10">
+      <section id="galerie" className="py-28 md:py-36 bg-[#111114] border-t border-white/15">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
@@ -657,7 +663,7 @@ export default function App() {
                     className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                       aktiveKategorie === kat
                         ? 'bg-[#F97316] text-white shadow-lg shadow-[#F97316]/30'
-                        : 'bg-white/5 text-white/75 border border-white/10 hover:bg-white/10 hover:text-white'
+                        : 'bg-white/5 text-white/75 border border-white/15 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     {kat}
@@ -673,16 +679,15 @@ export default function App() {
                 <Reveal key={item.id} delay={(idx % 3) * 100}>
                   <div
                     onClick={() => setLightboxBild(item)}
-                    className="group cursor-pointer rounded-3xl overflow-hidden border border-white/10 obsidian-card hover:border-[#FACC15]/50 transition-all duration-500"
+                    className="group cursor-pointer rounded-none overflow-hidden border border-white/15 obsidian-card hover:border-[#FACC15]/60 transition-all duration-300"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-black">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-black border-b border-white/10">
                       <img
                         src={item.bild}
                         alt={item.titel}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      {/* Statisches Kategorie-Label auf dem Bild -> ECKIG */}
-                      <span className="absolute top-4 left-4 px-3 py-1 rounded-none text-[11px] font-semibold uppercase tracking-wider bg-black/85 backdrop-blur-md text-[#FACC15] border border-[#FACC15]/30">
+                      <span className="absolute top-4 left-4 px-3 py-1 rounded-none text-[11px] font-semibold uppercase tracking-wider bg-black/85 backdrop-blur-md text-[#FACC15] border border-[#FACC15]/40">
                         {item.kategorie}
                       </span>
                     </div>
@@ -697,7 +702,7 @@ export default function App() {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl obsidian-card border border-white/10 p-14 text-center">
+            <div className="rounded-none obsidian-card border border-white/15 p-14 text-center">
               <p className="text-lg font-semibold mb-1">Weitere Projektfotos folgen in Kürze</p>
               <p className="text-sm text-white/65">
                 In dieser Kategorie werden bald weitere Eindrücke unserer Einsätze veröffentlicht.
@@ -708,7 +713,7 @@ export default function App() {
       </section>
 
       {/* ÜBER UNS & KENNZAHLEN */}
-      <section id="ueber-uns" className="py-28 md:py-36 bg-[#0A0A0B] border-t border-white/10">
+      <section id="ueber-uns" className="py-28 md:py-36 bg-[#0A0A0B] border-t border-white/15">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-7">
             <div>
@@ -722,20 +727,20 @@ export default function App() {
                 Seit der Gründung 2016 verbindet Strassenmarkierungen Qukani jahrzehntelange Praxiserfahrung mit moderner Kaltplastik- und Maschinentechnik. Ob einzelne Parkfelder, Schulwege oder grosse Industrieareale – wir stehen für saubere Ausführung und Handschlagqualität.
               </p>
 
-              <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
-                <div>
+              <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/15">
+                <div className="border-l-2 border-[#F97316] pl-4">
                   <div className="text-3xl sm:text-5xl font-extrabold text-[#F97316]">
                     <Counter to={28} suffix="+" />
                   </div>
                   <div className="text-xs sm:text-sm text-white/65 mt-2">Jahre Erfahrung</div>
                 </div>
-                <div>
+                <div className="border-l-2 border-white pl-4">
                   <div className="text-3xl sm:text-5xl font-extrabold text-white">
                     <Counter to={100} suffix="%" />
                   </div>
                   <div className="text-xs sm:text-sm text-white/65 mt-2">Schweizer Qualität</div>
                 </div>
-                <div>
+                <div className="border-l-2 border-[#FACC15] pl-4">
                   <div className="text-3xl sm:text-5xl font-extrabold text-[#FACC15]">24/7</div>
                   <div className="text-xs sm:text-sm text-white/65 mt-2">Flexible Einsätze</div>
                 </div>
@@ -744,12 +749,12 @@ export default function App() {
           </Reveal>
 
           <Reveal delay={150} className="lg:col-span-5">
-            <SpotlightCard className="p-8 sm:p-12">
+            <PrecisionCard className="p-8 sm:p-12">
               <blockquote className="text-xl sm:text-2xl font-medium tracking-tight leading-relaxed text-white mb-8">
                 „Eine saubere Markierung ist die Visitenkarte jedes Objekts und sorgt für Sicherheit ab der ersten Sekunde.“
               </blockquote>
-              <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="flex items-center gap-4 pt-6 border-t border-white/15">
+                <div className="h-12 w-12 rounded-none bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden border border-white/20">
                   <img
                     src="/LogoSMQ.jpeg"
                     alt="Hasan Qukani"
@@ -759,21 +764,23 @@ export default function App() {
                 </div>
                 <div>
                   <div className="font-bold text-base">Hasan Qukani</div>
-                  <div className="text-xs text-[#FACC15]">Geschäftsführer • Emmen LU</div>
+                  <div className="text-xs text-[#FACC15] uppercase tracking-wider">
+                    Geschäftsführer • Emmen LU
+                  </div>
                 </div>
               </div>
-            </SpotlightCard>
+            </PrecisionCard>
           </Reveal>
         </div>
       </section>
 
       {/* KONTAKT & ARBEITSZEITEN */}
-      <footer id="kontakt" className="bg-[#111114] text-white py-24 border-t border-white/10">
+      <footer id="kontakt" className="bg-[#111114] text-white py-24 border-t border-white/15">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15 items-start">
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="h-14 w-14 rounded-none bg-white p-1.5 flex items-center justify-center shrink-0 overflow-hidden border border-white/20">
                   <img
                     src="/LogoSMQ.jpeg"
                     alt="Strassenmarkierungen Qukani Logo"
@@ -832,11 +839,10 @@ export default function App() {
               </div>
             </div>
 
-            {/* Arbeitszeiten */}
-            <div className="lg:col-span-5 rounded-3xl obsidian-card border border-white/10 p-7 sm:p-8">
+            {/* Eckige Arbeitszeiten-Box */}
+            <div className="lg:col-span-5 rounded-none obsidian-card border border-white/15 p-7 sm:p-8">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-lg font-bold tracking-tight">Arbeitszeiten</h3>
-                {/* Statischer Standort-Tag -> ECKIG */}
                 <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-none text-xs font-semibold uppercase tracking-wider bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FACC15]">
                   <span className="w-2 h-2 bg-[#F97316]" />
                   Emmen LU
@@ -863,7 +869,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Lightbox */}
+      {/* Eckige Lightbox */}
       {lightboxBild && (
         <div
           onClick={() => setLightboxBild(null)}
@@ -871,14 +877,14 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl w-full rounded-3xl overflow-hidden shadow-2xl border border-[#FACC15]/30 obsidian-card"
+            className="max-w-4xl w-full rounded-none overflow-hidden shadow-2xl border border-[#FACC15]/40 obsidian-card"
           >
             <img
               src={lightboxBild.bild}
               alt={lightboxBild.titel}
               className="w-full max-h-[75vh] object-contain bg-black"
             />
-            <div className="p-6 flex items-center justify-between text-white">
+            <div className="p-6 flex items-center justify-between text-white border-t border-white/15">
               <div>
                 <span className="inline-block px-2.5 py-0.5 rounded-none text-xs uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-semibold mb-1">
                   {lightboxBild.kategorie}
