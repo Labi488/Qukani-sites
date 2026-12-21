@@ -7,6 +7,8 @@ const WHATSAPP_TEXT = encodeURIComponent(
 );
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMMER}?text=${WHATSAPP_TEXT}`;
 
+const LOGO_URL = '/Bild%2021.12.26%20um%2019.37-Photoroom.png';
+
 const OEFFNUNGSZEITEN = [
   { tag: 'Montag', zeit: '07:30 – 18:00 Uhr' },
   { tag: 'Dienstag', zeit: '07:30 – 18:00 Uhr' },
@@ -276,18 +278,11 @@ export default function App() {
         />
       </div>
 
-      {/* Glas-Header mit eckigem Logo-Rahmen */}
+      {/* Glas-Header (ohne kleines Logo oben links) */}
       <header className="sticky top-0 z-40 w-full obsidian-glass border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
-          <a href="#" className="flex items-center gap-3.5 min-w-0">
-            <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-none bg-white p-1 flex items-center justify-center shrink-0 border border-white/20 overflow-hidden">
-              <img
-                src="/LogoSMQ.jpeg"
-                alt="Strassenmarkierungen Qukani Logo"
-                style={{ maxHeight: '40px', width: 'auto' }}
-                className="object-contain"
-              />
-            </div>
+          <a href="#" className="flex items-center gap-3 min-w-0">
+            <span className="w-1.5 h-8 bg-gradient-to-b from-[#FACC15] to-[#F97316] shrink-0" />
             <div className="truncate">
               <div className="font-bold tracking-tight text-sm sm:text-lg text-white truncate">
                 Strassenmarkierungen Qukani
@@ -328,20 +323,21 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO-SEKTION MIT GEOMETRISCHEM RASTER & KLAREN LINIEN */}
-      <section className="relative min-h-[84vh] flex items-center overflow-hidden bg-[#0A0A0B]">
-        {/* Hintergrundbild mit Parallax */}
+      {/* HERO-SEKTION MIT SICHTBAREM HINTERGRUNDBILD & FREIGESTELLTEM LOGO RECHTS NEBEN DEM TITEL */}
+      <section className="relative min-h-[86vh] flex items-center overflow-hidden bg-[#0A0A0B]">
+        {/* Deutlich sichtbares Hintergrundbild mit Parallax */}
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ transform: `translateY(${scrollY * 0.22}px)` }}
+          style={{ transform: `translateY(${scrollY * 0.18}px)` }}
         >
           <img
             src="/Bild6.jpeg"
             alt="Strassenmarkierung Tempo-30-Zone"
-            className="w-full h-full object-cover opacity-25 scale-105"
+            className="w-full h-full object-cover opacity-55 scale-105 contrast-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0B] via-[#0A0A0B]/92 to-[#0A0A0B]/65" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-transparent to-[#0A0A0B]/60" />
+          {/* Links dunkler für perfekte Textlesbarkeit, rechts offen damit das Einsatzfoto stark sichtbar bleibt */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0B]/95 via-[#0A0A0B]/72 to-[#0A0A0B]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-transparent to-[#0A0A0B]/45" />
         </div>
 
         {/* Dezentes geometrisches Vermessungs-Raster */}
@@ -357,48 +353,67 @@ export default function App() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-20 md:py-28 hero-enter">
           {/* Eckiges Status-Label */}
           <div className="mb-8">
-            <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-none text-xs font-semibold uppercase tracking-widest bg-white/5 border border-[#FACC15]/50 text-[#FACC15]">
+            <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-none text-xs font-semibold uppercase tracking-widest bg-black/60 backdrop-blur-md border border-[#FACC15]/60 text-[#FACC15]">
               <span className="w-2 h-2 bg-[#F97316]" />
               28+ Jahre Erfahrung • Ganze Schweiz
             </span>
           </div>
 
-          <div className="max-w-3xl border-l-2 border-[#FACC15] pl-6 sm:pl-10">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#F97316] mb-4">
-              Strassen • Tiefgaragen • Industrie • Schulwege
-            </p>
+          {/* 2-Spalten-Hero: Links Text, rechts auf der freien Seite das freigestellte Logo */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Linke Spalte (7 Spalten) */}
+            <div className="lg:col-span-7 border-l-2 border-[#FACC15] pl-6 sm:pl-10">
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#F97316] mb-4">
+                Strassen • Tiefgaragen • Industrie • Schulwege
+              </p>
 
-            <h1 className="text-5xl sm:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.02] text-white mb-6">
-              Präzision auf
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] via-[#F97316] to-white">
-                jedem Meter.
-              </span>
-            </h1>
+              <h1 className="text-5xl sm:text-7xl xl:text-8xl font-extrabold tracking-tight leading-[1.02] text-white mb-6">
+                Präzision auf
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] via-[#F97316] to-white">
+                  jedem Meter.
+                </span>
+              </h1>
 
-            {/* Klare eckige Markierungslinie */}
-            <div className="w-48 h-1.5 bg-gradient-to-r from-[#FACC15] to-[#F97316] mb-8" />
+              {/* Klare eckige Markierungslinie */}
+              <div className="w-48 h-1.5 bg-gradient-to-r from-[#FACC15] to-[#F97316] mb-8" />
 
-            <p className="text-base sm:text-xl text-white/80 font-light leading-relaxed max-w-2xl mb-10">
-              Normgerechte Strassen-, Parkplatz- und Industriemarkierungen mit moderner Kaltplastik- und 2-Komponenten-Technik. Sauber, hochabriebfest und termingerecht.
-            </p>
+              <p className="text-base sm:text-xl text-white/90 font-light leading-relaxed max-w-2xl mb-10 drop-shadow">
+                Normgerechte Strassen-, Parkplatz- und Industriemarkierungen mit moderner Kaltplastik- und 2-Komponenten-Technik. Sauber, hochabriebfest und termingerecht.
+              </p>
 
-            {/* Klickbare Buttons mit Funktion -> rundlich */}
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noreferrer"
-                className="px-8 py-4 rounded-full font-semibold text-sm bg-[#F97316] hover:bg-[#ea580c] text-white shadow-xl shadow-[#F97316]/25"
-              >
-                Unverbindliche Offerte anfragen
-              </a>
-              <a
-                href="#maschinenpark"
-                className="px-8 py-4 rounded-full font-semibold text-sm bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-md"
-              >
-                Maschinenpark in 3D
-              </a>
+              {/* Klickbare Buttons mit Funktion -> rundlich */}
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-8 py-4 rounded-full font-semibold text-sm bg-[#F97316] hover:bg-[#ea580c] text-white shadow-xl shadow-[#F97316]/30"
+                >
+                  Unverbindliche Offerte anfragen
+                </a>
+                <a
+                  href="#maschinenpark"
+                  className="px-8 py-4 rounded-full font-semibold text-sm bg-black/55 hover:bg-black/75 text-white border border-white/25 backdrop-blur-md"
+                >
+                  Maschinenpark in 3D
+                </a>
+              </div>
+            </div>
+
+            {/* Rechte Spalte (5 Spalten): Freigestelltes Logo ohne weissen Kasten */}
+            <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
+              <div className="w-full max-w-md lg:max-w-lg p-4 flex items-center justify-center">
+                <img
+                  src={LOGO_URL}
+                  alt="Strassenmarkierung Qukani Logo"
+                  style={{
+                    filter:
+                      'drop-shadow(0 0 18px rgba(255, 255, 255, 0.55)) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.75))',
+                  }}
+                  className="w-full h-auto max-h-60 sm:max-h-72 object-contain select-none"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -753,21 +768,19 @@ export default function App() {
               <blockquote className="text-xl sm:text-2xl font-medium tracking-tight leading-relaxed text-white mb-8">
                 „Eine saubere Markierung ist die Visitenkarte jedes Objekts und sorgt für Sicherheit ab der ersten Sekunde.“
               </blockquote>
-              <div className="flex items-center gap-4 pt-6 border-t border-white/15">
-                <div className="h-12 w-12 rounded-none bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden border border-white/20">
-                  <img
-                    src="/LogoSMQ.jpeg"
-                    alt="Hasan Qukani"
-                    style={{ maxHeight: '36px', width: 'auto' }}
-                    className="object-contain"
-                  />
-                </div>
+              <div className="flex items-center justify-between gap-4 pt-6 border-t border-white/15">
                 <div>
                   <div className="font-bold text-base">Hasan Qukani</div>
                   <div className="text-xs text-[#FACC15] uppercase tracking-wider">
                     Geschäftsführer • Emmen LU
                   </div>
                 </div>
+                <img
+                  src={LOGO_URL}
+                  alt="Strassenmarkierung Qukani"
+                  style={{ filter: 'drop-shadow(0 0 10px rgba(255,255,255,0.45))' }}
+                  className="h-12 w-auto object-contain"
+                />
               </div>
             </PrecisionCard>
           </Reveal>
@@ -779,23 +792,13 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15 items-start">
             <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-none bg-white p-1.5 flex items-center justify-center shrink-0 overflow-hidden border border-white/20">
-                  <img
-                    src="/LogoSMQ.jpeg"
-                    alt="Strassenmarkierungen Qukani Logo"
-                    style={{ maxHeight: '44px', width: 'auto' }}
-                    className="object-contain"
-                  />
-                </div>
-                <div>
-                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                    Projekt geplant?
-                  </h2>
-                  <p className="text-sm text-[#FACC15] font-medium mt-0.5">
-                    Unverbindliche Besichtigung & Offerte vor Ort
-                  </p>
-                </div>
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                  Projekt geplant?
+                </h2>
+                <p className="text-sm text-[#FACC15] font-medium mt-1">
+                  Unverbindliche Besichtigung & Offerte vor Ort
+                </p>
               </div>
 
               <p className="text-white/75 max-w-lg leading-relaxed">
