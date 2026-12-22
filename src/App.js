@@ -7,7 +7,7 @@ const WHATSAPP_TEXT = encodeURIComponent(
 );
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMMER}?text=${WHATSAPP_TEXT}`;
 
-const LOGO_URL = '/Bild%2021.12.26%20um%2019.37-Photoroom.png';
+const LOGO_URL = '/logo.png';
 
 const OEFFNUNGSZEITEN = [
   { tag: 'Montag', zeit: '07:30 – 18:00 Uhr' },
